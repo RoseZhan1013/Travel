@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>釜山4天3夜自由行</title>
+<style>
+:root{--p:#8e7f9f;--pd:#6d5f7e;--pl:#f1edf5;--bd:#e4def0;--tx:#2e2a36;--sub:#756f80;--navy:#2f3e6b;--bg:#fff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--tx);font-size:17px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
+header h1{font-size:18px;text-align:center;padding:10px 0 2px;color:var(--pd)}
+nav{display:flex}
+nav button{flex:1;padding:12px 0;font-size:17px;border:0;background:none;color:var(--sub);border-bottom:3px solid transparent;font-weight:600}
+nav button.on{color:var(--pd);border-color:var(--p)}
+main{padding:14px;max-width:560px;margin:auto}
+.card{border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;background:#fff}
+.card h2{font-size:19px;color:var(--pd);margin-bottom:8px}
+.hero{background:linear-gradient(135deg,#a395b3,#7d6f8f);color:#fff;border:0}
+.hero h2{color:#fff;font-size:26px}
+.row{display:flex;gap:8px;margin-top:8px}
+.pill{background:var(--pl);border-radius:12px;padding:8px 12px;flex:1;font-size:15px;color:var(--tx)}
+.pill b{display:block;color:var(--pd)}
+ul.plain{list-style:none;padding:0}
+ul.plain li{padding:6px 0;border-bottom:1px dashed var(--bd)}
+ul.plain li:last-child{border:0}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
+.dates button{flex:0 0 auto;border:1px solid var(--bd);background:#fff;border-radius:14px;padding:8px 14px;font-size:15px;line-height:1.35;color:var(--tx)}
+.dates button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dates b{display:block;font-size:17px}
+.tip{background:#fff6c9;border:1px solid #f0de82;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:16px}
+.tl{position:relative;padding-left:28px}
+.tl:before{content:"";position:absolute;left:8px;top:8px;bottom:0;border-left:2px dashed #c9bfd8}
+.item{position:relative;margin-bottom:14px}
+.item:before{content:"";position:absolute;left:-26px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--p);border:3px solid #fff;box-shadow:0 0 0 2px var(--p)}
+.item .card{margin:0;transition:.2s}
+.item.done .card{opacity:.5}
+.item.done:before{background:#6fb38a;box-shadow:0 0 0 2px #6fb38a}
+.time{font-weight:700;color:var(--pd);font-size:16px}
+.tag{display:inline-block;background:var(--pl);color:var(--pd);border-radius:20px;padding:1px 10px;font-size:13px;margin-left:6px}
+.item h3{font-size:19px;margin:4px 0}
+.item p{color:var(--sub);font-size:16px}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button,.btns a{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:12px;font-size:16px;border:1px solid var(--p);color:var(--pd);background:#fff}
+.item.done .btns button{background:var(--p);color:#fff}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--bd);font-size:18px}
+.chk:last-child{border:0}
+.chk input{width:24px;height:24px;accent-color:var(--p);flex:none}
+.chk input:checked+span{text-decoration:line-through;opacity:.5}
+.hotel a{color:var(--pd)}
+.hide{display:none}
+.note{font-size:14px;color:var(--sub);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌊 釜山 4天3夜 自由行</h1>
+<nav id="nav"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== 資料區（可自行修改）===== */
+const HOTEL={name:"Maison de Denbasta（西面）",addr:"請填入飯店地址",tel:"請填入電話",q:"Maison de Denbasta Busan Seomyeon"};
+const DAYS=[
+{d:"12/17",w:"週四",theme:"甘川文化村・南浦洞",wx:{t:"3°～9°C",r:"20%"},
+ out:"保暖外套、圍巾、內搭發熱衣，凌晨搭機請多帶一件",
+ tip:"🛬 06:10 抵達金海機場，可搭輕軌＋地鐵或計程車到西面，先寄放行李再出發。",
+ sunny:[
+ {t:"06:10",g:"機場",n:"抵達金海機場",x:"真航空 02:00 → 06:10 抵達，辦理入境。",q:"金海國際機場"},
+ {t:"上午",g:"住宿",n:"前往西面飯店寄放行李",x:"先把行李寄放在 Maison de Denbasta，輕裝出發。",q:HOTEL.q},
+ {t:"上午",g:"景點",n:"甘川文化村",x:"彩色階梯屋與藝術裝置，是釜山必拍打卡點。",q:"甘川文化村"},
+ {t:"中午",g:"美食",n:"南浦洞午餐",x:"在南浦洞商圈挑一間喜歡的餐廳。",q:"南浦洞 美食"},
+ {t:"下午",g:"景點",n:"BIFF 廣場・國際市場",x:"逛小吃攤與雜貨市場，別錯過堅果黑糖餅。",q:"BIFF廣場"},
+ {t:"下午",g:"購物",n:"樂天百貨光復店（樂天超市）",x:"伴手禮與零食採買。",q:"樂天百貨光復店"},
+ {t:"傍晚",g:"購物",n:"Olive Young 南浦店",x:"保養與彩妝。",q:"Olive Young 南浦店"},
+ {t:"晚上",g:"交通",n:"晚餐後回西面",x:"搭地鐵回飯店休息。",q:HOTEL.q}]},
+{d:"12/18",w:"週五",theme:"海雲台・天空膠囊",wx:{t:"4°～10°C",r:"20%"},
+ out:"海邊風大，防風外套、手套、帽子必備",
+ tip:"🚇 地鐵 2 號線到海雲台站；天空膠囊建議先在線上預約時段。",
+ sunny:[
+ {t:"11:00",g:"體驗",n:"海岸列車／天空膠囊",x:"尾浦 → 青沙浦，沿海景搭乘。",q:"海雲台天空膠囊 尾浦站"},
+ {t:"15:00",g:"拍照",n:"拍攝青沙浦",x:"燈塔與海景，光線很適合拍照。",q:"青沙浦"},
+ {t:"16:00",g:"拍照",n:"拍攝海雲台",x:"冬季海灘散步，捕捉夕陽前的光。",q:"海雲台海水浴場"},
+ {t:"傍晚",g:"美食",n:"海雲台傳統市場",x:"路邊小吃一次吃個夠。",q:"海雲台傳統市場"},
+ {t:"晚上",g:"美食",n:"海雲台大街晚餐",x:"選一間喜歡的餐廳享用晚餐。",q:"海雲台 美食"},
+ {t:"晚上",g:"購物",n:"搭地鐵回西面（Olive Young 南浦店）",x:"回程順路採買。",q:"Olive Young 南浦店"}]},
+{d:"12/19",w:"週六",theme:"醫美・白淺灘・西面",wx:{t:"5°～11°C",r:"30%"},
+ out:"療程後注意防曬保濕，穿舒適好走的鞋",
+ tip:"🕙 10:00 醫美諮詢請提早 15 分鐘抵達；影島建議搭計程車較方便。",
+ sunny:[
+ {t:"10:00",g:"醫美",n:"醫美諮詢與療程",x:"請預先確認預約資訊與地址。",q:"釜山 醫美"},
+ {t:"中午",g:"美食",n:"影島海女村 海鮮拉麵",x:"海女現撈海鮮煮成的鮮甜拉麵。",q:"影島 海女村"},
+ {t:"下午",g:"景點",n:"白淺灘文化村",x:"地中海風白色建築，沿海步道拍照。",q:"白淺灘文化村"},
+ {t:"晚上",g:"購物",n:"西面地下街與商圈",x:"逛街、吃宵夜，並到 Olive Young 南浦店採買。",q:"西面地下商街"}]},
+{d:"12/20",w:"週日",theme:"悠閒收尾・最後採買",wx:{t:"4°～10°C",r:"20%"},
+ out:"機上較冷，外套放隨身、穿好脫的鞋",
+ tip:"✈️ 虎航 20:50 起飛，請至少 3 小時前（17:00）抵達金海機場辦理退稅與登機。",
+ sunny:[
+ {t:"上午",g:"住宿",n:"睡飽、早餐、退房",x:"退房後寄放行李在飯店。",q:HOTEL.q},
+ {t:"中午",g:"景點",n:"廣安里海水浴場・廣安大橋",x:"最後的海景散步與午餐。",q:"廣安里海水浴場"},
+ {t:"17:00",g:"機場",n:"抵達金海機場",x:"辦理退稅、登機，也記得買免稅伴手禮。",q:"金海國際機場"}]}
+];
+const FOOD=["堅果黑糖餅","豬肉湯飯","海鮮刀削麵","李在模披薩","60 雞"];
+const LISTS={
+"行李清單":["護照","網路 / eSIM","保暖外套、圍巾","發熱衣","舒適好走的鞋","手套、帽子","行動電源","充電器與轉接頭","保養品與備用口罩","退稅用單據"],
+"必買清單":["Olive Young 保養品","樂天超市零食","韓國泡麵","海苔","堅果黑糖餅","面膜","護手霜","伴手禮"]};
+
+/* ===== 儲存 ===== */
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S={tab:"home",day:store.get("busan_day",0),mode:"sunny"};
+let done=store.get("busan_done",{}), chk=store.get("busan_chk",{});
+const $=s=>document.querySelector(s);
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+
+const TABS=[["home","首頁"],["plan","行程"],["list","清單"],["stay","住宿"]];
+function nav(){$("#nav").innerHTML=TABS.map(([k,v])=>`<button class="${S.tab==k?"on":""}" onclick="S.tab='${k}';render()">${v}</button>`).join("")}
+
+function home(){return `
+<div class="card hero"><h2>釜山 4天3夜 自由行</h2><div>海風 × 美食 × 打卡景點 ♡</div>
+<div class="row"><div class="pill"><b>✈ 去程 真航空</b>12/17（四）<br>02:00 → 06:10</div>
+<div class="pill"><b>✈ 回程 虎航</b>12/20（日）<br>20:50 → 22:30</div></div></div>
+<div class="card"><h2>🍜 必吃美食</h2><ul class="plain">${FOOD.map(f=>`<li>${f}</li>`).join("")}</ul></div>
+<div class="card"><h2>🔔 機場預留時間</h2>回程請<b>至少 3 小時前</b>抵達金海機場，從容辦理退稅與登機。</div>
+<div class="card"><h2>🧣 冬季穿搭提醒</h2><ul class="plain"><li>保暖外套、圍巾</li><li>內搭發熱衣</li><li>舒適好走的鞋</li><li>手套、帽子（視氣溫）</li></ul></div>
+<p class="note" style="text-align:center">在釜山，收集每一個美好的瞬間 ♡</p>`}
+
+function plan(){
+ const D=DAYS[S.day],items=D[S.mode];
+ return `<div class="dates">${DAYS.map((x,i)=>`<button class="${i==S.day?"on":""}" onclick="S.day=${i};store.set('busan_day',${i});render()"><b>${x.d}</b>${x.w} · Day ${i+1}</button>`).join("")}</div>
+ <div class="card"><h2>Day ${S.day+1}｜${D.theme}</h2>
+ <div class="row"><div class="pill"><b>🌤 天氣（參考）</b>${D.wx.t}<br>降雨 ${D.wx.r}</div>
+ <div class="pill"><b>🧥 穿搭</b>${D.out}</div></div>
+ <div class="pill" style="margin-top:8px"><b>🏨 住宿</b>${HOTEL.name}</div>
+ <div class="tip">${D.tip}</div></div>
+ <div class="tl">${items.map((it,i)=>{const k=`${S.day}-${S.mode}-${i}`,c=done[k];return `
+ <div class="item ${c?"done":""}"><div class="card">
+ <span class="time">${it.t}</span><span class="tag">${it.g}</span>
+ <h3>${it.n}</h3><p>${it.x}</p>
+ <div class="btns"><button onclick="tgl('${k}')">${c?"✔ 已完成":"標記完成"}</button>
+ <a href="${map(it.q)}" target="_blank" rel="noopener">📍 地圖</a></div></div></div>`}).join("")}</div>`}
+
+function list(){return Object.entries(LISTS).map(([t,arr])=>`<div class="card"><h2>${t}</h2>${arr.map((x,i)=>{const k=t+i;return `<label class="chk"><input type="checkbox" ${chk[k]?"checked":""} onchange="chk['${k}']=this.checked;store.set('busan_chk',chk)"><span>${x}</span></label>`}).join("")}</div>`).join("")}
+
+function stay(){return DAYS.slice(0,3).map((d,i)=>`<div class="card hotel"><h2>${d.d}（${d.w}）入住</h2>
+<p><b>${HOTEL.name}</b></p><p>📍 ${HOTEL.addr}</p><p>📞 ${HOTEL.tel}</p>
+<div class="btns"><a href="${map(HOTEL.q)}" target="_blank" rel="noopener">Google Maps</a></div></div>`).join("")+
+`<p class="note">12/17 ～ 12/20 共 3 晚皆住同一間飯店。地址與電話請於程式開頭的 HOTEL 變數填入。</p>`}
+
+function tgl(k){done[k]=!done[k];store.set("busan_done",done);render()}
+function render(){nav();const y=scrollY;$("#app").innerHTML={home,plan,list,stay}[S.tab]();if(S.tab!="plan")scrollTo(0,0);else scrollTo(0,y)}
+render();
+</script>
+</body>
+</html>
